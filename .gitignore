@@ -15,3 +15,6 @@ env/
 # Coverage output
 .coverage
 htmlcov/
+
+# Local SQLite databases
+storage/*.sqlite

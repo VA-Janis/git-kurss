@@ -12,11 +12,19 @@ Lai palaistu kalkulatoru no projekta mapes:
 python practice.py
 ```
 
+Kalkulāciju vēsturi lasāmā tabulas veidā var izvadīt ar:
+
+```bash
+python history.py
+```
+
 Testi atrodas failā `test_practice.py` un pārbauda matemātiskās funkcijas, nederīgas ievades apstrādi, darbības izvēli un aprēķinu atkārtošanu. Lai palaistu testus:
 
 ```bash
 python -m unittest -v test_practice
 ```
+
+Katrs aprēķins tiek saglabāts SQLite datubāzē `storage/calculator.sqlite`. Datubāzes fails tiek izveidots automātiski pirmās programmas palaišanas reizē. Tabula `calculation_results` satur kolonnas `id`, `timestamp` un `result`. Lokālais datubāzes fails nav commitots.
 
 Koda kvalitātes pārbaudei izmanto Ruff:
 
@@ -25,6 +33,18 @@ python -m pip install ruff
 python -m ruff check .
 ```
 
+Datubāzes testus var palaist ar:
+
+```bash
+python -m unittest -v test_database
+```
+
+Vēstures testus var palaist ar:
+
+```bash
+python -m unittest -v test_history
+```
+
 ## Automātiskie testi
 
-Failā `.github/workflows/tests.yml` ir GitHub Actions workflow, kas katra commit push uz jebkuru branch laikā uz Ubuntu runnera instalē Python, Ruff un palaiž Ruff pārbaudi ar `python -m ruff check .`, pēc tam vienību testus ar komandu `python -m unittest -v test_practice`.
+Failā `.github/workflows/tests.yml` ir GitHub Actions workflow, kas katra commit push uz jebkuru branch laikā uz Ubuntu runnera instalē Python, Ruff un palaiž Ruff pārbaudi ar `python -m ruff check .`, pēc tam visus vienību testus ar komandu `python -m unittest discover -v`.

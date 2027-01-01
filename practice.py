@@ -1,3 +1,4 @@
+from database import save_result
 from utils import (
     add_numbers,
     ask_to_repeat,
@@ -15,9 +16,12 @@ def main() -> None:
         second = read_integer("Ievadi otro skaitli: ")
 
         if operation == "1":
-            print(f"Rezultāts: {add_numbers(first, second)}")
+            result = add_numbers(first, second)
         else:
-            print(f"Rezultāts: {multiply_numbers(first, second)}")
+            result = multiply_numbers(first, second)
+
+        print(f"Rezultāts: {result}")
+        save_result(result)
 
         if not ask_to_repeat():
             return
