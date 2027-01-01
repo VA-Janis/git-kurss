@@ -1,4 +1,10 @@
-from utils import add_numbers, ask_to_repeat, multiply_numbers, read_integer, select_operation
+from utils import (
+    add_numbers,
+    ask_to_repeat,
+    multiply_numbers,
+    read_integer,
+    select_operation,
+)
 
 
 def main() -> None:

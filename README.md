@@ -17,3 +17,14 @@ Testi atrodas failā `test_practice.py` un pārbauda matemātiskās funkcijas, n
 ```bash
 python -m unittest -v test_practice
 ```
+
+Koda kvalitātes pārbaudei izmanto Ruff:
+
+```bash
+python -m pip install ruff
+python -m ruff check .
+```
+
+## Automātiskie testi
+
+Failā `.github/workflows/tests.yml` ir GitHub Actions workflow, kas katra commit push uz jebkuru branch laikā uz Ubuntu runnera instalē Python, Ruff un palaiž Ruff pārbaudi ar `python -m ruff check .`, pēc tam vienību testus ar komandu `python -m unittest -v test_practice`.
