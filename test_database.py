@@ -27,7 +27,7 @@ class DatabaseTests(unittest.TestCase):
 
         self.assertEqual(
             [column[1] for column in columns],
-            ["id", "timestamp", "result"],
+            ["id", "timestamp", "Number1", "Action", "Number2", "result"],
         )
 
     def test_initialize_database_is_safe_to_repeat(self):
@@ -54,13 +54,17 @@ class DatabaseTests(unittest.TestCase):
         connection = sqlite3.connect(self.db_path)
         try:
             row = connection.execute(
-                "SELECT timestamp, result FROM calculation_results"
+                "SELECT timestamp, Number1, Action, Number2, result "
+                "FROM calculation_results"
             ).fetchone()
         finally:
             connection.close()
 
         self.assertIsInstance(row[0], str)
-        self.assertEqual(row[1], 5)
+        self.assertIsNone(row[1])
+        self.assertIsNone(row[2])
+        self.assertIsNone(row[3])
+        self.assertEqual(row[4], 5)
 
     def test_save_result_auto_increments_id(self):
         first_id = save_result(5, self.db_path)
@@ -68,6 +72,26 @@ class DatabaseTests(unittest.TestCase):
 
         self.assertEqual(first_id, 1)
         self.assertEqual(second_id, 2)
+
+    def test_save_result_inserts_calculation_details(self):
+        save_result(
+            5,
+            self.db_path,
+            number1=2,
+            action="1",
+            number2=3,
+        )
+
+        connection = sqlite3.connect(self.db_path)
+        try:
+            row = connection.execute(
+                "SELECT Number1, Action, Number2, result "
+                "FROM calculation_results"
+            ).fetchone()
+        finally:
+            connection.close()
+
+        self.assertEqual(row, (2, "1", 3, 5))
 
 
 if __name__ == "__main__":

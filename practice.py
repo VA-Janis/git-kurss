@@ -21,7 +21,12 @@ def main() -> None:
             result = multiply_numbers(first, second)
 
         print(f"Rezultāts: {result}")
-        save_result(result)
+        save_result(
+            result,
+            number1=first,
+            action=operation,
+            number2=second,
+        )
 
         if not ask_to_repeat():
             return
